@@ -49,6 +49,6 @@
   },
   "overrides": {
     "cookie": "^0.7.2",
-    "minimatch": "^11.0.4"
+    "minimatch": "^11.0.10"
   }
 }
