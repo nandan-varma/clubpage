@@ -22,7 +22,7 @@ const nextPost = allPosts.find((entry) => entry.id !== post.id);
   <article>
     <div class="container-shell pt-8 sm:pt-12">
       <a href="/blog" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"><ArrowLeft className="size-4" aria-hidden="true" /> All notes</a>
-      <div class="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
+      <div transition:name="page-eyebrow" class="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
         {post.data.date && (
           <>
             <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
@@ -33,10 +33,16 @@ const nextPost = allPosts.find((entry) => entry.id !== post.id);
         <span aria-hidden="true">·</span>
         <span>{post.data.author}</span>
       </div>
-      <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.3rem,5.4vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.04em]">{post.data.title}</h1>
+      <h1 transition:name={`post-title-${post.id}`} class="mt-4 max-w-4xl font-display text-[clamp(2.3rem,5.4vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.04em]">{post.data.title}</h1>
       <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{post.data.description}</p>
       <div class="mt-5 flex flex-wrap gap-1.5">
-        {post.data.tags.map((tag) => <span class="badge normal-case"><Tag className="size-3" aria-hidden="true" />{tag}</span>)}
+        {post.data.tags.map((tag, index) =>
+          index === 0 ? (
+            <span class="badge normal-case" transition:name={`post-tag-${post.id}`}><Tag className="size-3" aria-hidden="true" />{tag}</span>
+          ) : (
+            <span class="badge normal-case"><Tag className="size-3" aria-hidden="true" />{tag}</span>
+          ),
+        )}
       </div>
     </div>
 
@@ -57,7 +63,7 @@ const nextPost = allPosts.find((entry) => entry.id !== post.id);
           <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Next note</p>
           <a href={`/blog/${nextPost.id}`} class="group mt-3 flex items-center justify-between gap-4 rounded-2xl border border-border bg-card/70 p-5 transition-colors hover:border-primary/40">
             <span>
-              <span class="block font-display text-lg font-semibold tracking-tight group-hover:text-primary">{nextPost.data.title}</span>
+              <span transition:name={`post-title-${nextPost.id}`} class="block font-display text-lg font-semibold tracking-tight group-hover:text-primary">{nextPost.data.title}</span>
               <span class="mt-1 block text-sm text-muted-foreground">{nextPost.data.description}</span>
             </span>
             <ArrowUpRight className="size-5 shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

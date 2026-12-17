@@ -1,29 +1,34 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import {Menu, X} from
-  '@/components/icons';
+import { Menu, X } from "@/components/icons";
 
 type Link = { href: string; label: string };
 
 function isActive(href: string, path: string) {
-  return href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+  const clean = path.replace(/\/$/, "") || "/";
+  return href === "/" ? clean === "/" : clean === href || clean.startsWith(href + "/");
 }
 
 export default function MobileMenu({ links, activePath }: { links: Link[]; activePath: string }) {
   const [open, setOpen] = useState(false);
+  const [path, setPath] = useState(activePath);
   const reduce = useReducedMotion();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const onPageLoad = () => {
+      setPath(window.location.pathname);
+      setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("astro:page-load", onPageLoad);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("astro:page-load", onPageLoad);
+    };
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [activePath]);
 
   return (
     <>
@@ -33,7 +38,7 @@ export default function MobileMenu({ links, activePath }: { links: Link[]; activ
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="mobile-nav"
-        className="inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-border bg-card/70 text-foreground transition-colors hover:border-primary/50 hover:bg-card"
+        className="inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-border bg-card/70 text-foreground transition-colors hover:border-primary/50 hover:bg-card active:scale-95"
       >
         {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
       </button>
@@ -61,10 +66,15 @@ export default function MobileMenu({ links, activePath }: { links: Link[]; activ
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <ul className="flex flex-col gap-1">
-                {links.map((link) => {
-                  const active = isActive(link.href, activePath);
+                {links.map((link, index) => {
+                  const active = isActive(link.href, path);
                   return (
-                    <li key={link.href}>
+                    <motion.li
+                      key={link.href}
+                      initial={reduce ? false : { opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={reduce ? { duration: 0 } : { duration: 0.24, delay: 0.03 + index * 0.035, ease: [0.22, 1, 0.36, 1] }}
+                    >
                       <a
                         href={link.href}
                         aria-current={active ? "page" : undefined}
@@ -79,7 +89,7 @@ export default function MobileMenu({ links, activePath }: { links: Link[]; activ
                         {link.label}
                         {active && <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />}
                       </a>
-                    </li>
+                    </motion.li>
                   );
                 })}
               </ul>

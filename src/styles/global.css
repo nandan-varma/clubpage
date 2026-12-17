@@ -269,6 +269,26 @@ p {
   transform: none;
 }
 
+/* CSS scroll-driven reveals when the browser supports view() timelines.
+   Animates only opacity + translate (not transform) so hover transforms still work. */
+@keyframes reveal-rise {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .js .reveal {
+      --reveal-timeline: view();
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: reveal-rise linear both;
+      animation-timeline: var(--reveal-timeline);
+      animation-range: cover 0% cover 8%;
+    }
+  }
+}
+
 .nav-link {
   position: relative;
   display: inline-flex;
@@ -361,6 +381,143 @@ p {
 }
 .prose-content hr { border-color: var(--border); }
 
+/* ---------- Theme toggle icon ---------- */
+.theme-toggle-icon { animation: theme-icon-in 0.26s var(--ease-out) both; }
+@keyframes theme-icon-in {
+  from { opacity: 0; transform: rotate(-55deg) scale(0.75); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Hero visual motion ---------- */
+.hero-ring-spin { animation: spin-slow 52s linear infinite; }
+.hero-orbit--cw { animation: orbit-spin 18s linear infinite; }
+.hero-orbit--ccw { animation: orbit-spin 26s linear infinite reverse; }
+.hero-node { animation: node-pulse 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hero-orbit-layer { transform-origin: 50% 50%; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.26); }
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track { animation: marquee-x 32s linear infinite; }
+@media (hover: hover) {
+  .marquee-band:hover .marquee-track { animation-play-state: paused; }
+}
+
+/* ---------- CSS scroll-driven motion (scroll() + view()) ---------- */
+@keyframes hero-scroll {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  to { transform: translate3d(0, 44px, 0) scale(0.965); opacity: 0.72; }
+}
+@keyframes hero-orbit-tilt {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(9deg); }
+}
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-72px, 0, 0); }
+}
+@keyframes bg-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 44px, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* Put timeline functions in custom properties so LightningCSS leaves
+       animation-timeline out of the animation shorthand. */
+    .hero-visual { --scroll-tl: scroll(root block); animation: hero-scroll linear both; animation-timeline: var(--scroll-tl); animation-range: 0 94svh; }
+    .hero-orbit-layer { --scroll-tl: scroll(root block); animation: hero-orbit-tilt linear both; animation-timeline: var(--scroll-tl); animation-range: 0 94svh; }
+    .marquee-scroll { --scroll-tl: scroll(root block); animation: marquee-scroll linear both; animation-timeline: var(--scroll-tl); animation-range: 0 1400px; }
+    .site-bg::before { --scroll-tl: scroll(root block); animation: bg-drift linear both; animation-timeline: var(--scroll-tl); animation-range: 0 1800px; }
+  }
+}
+
+/* ---------- Timeline ---------- */
+.timeline-year-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  border: 1px solid transparent;
+}
+.timeline-year-link:hover { color: var(--foreground); background: color-mix(in oklab, var(--muted) 60%, transparent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .timeline-year-link:hover { transform: translateX(2px); }
+}
+.timeline-year-link.is-active {
+  color: var(--foreground);
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+.timeline-year-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--border);
+  transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.timeline-year-link.is-active .timeline-year-dot { background: var(--accent); transform: scale(1.25); }
+.timeline-card { transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .timeline-card:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--primary) 32%, var(--border)); }
+}
+.timeline-progress { transform: scaleY(1); }
+@keyframes timeline-progress {
+  from { transform: scaleY(0.02); }
+  to { transform: scaleY(1); }
+}
+@keyframes timeline-marker {
+  from { opacity: 0; transform: translateY(-50%) scale(0.35); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline-list {
+      view-timeline-name: --timeline-track;
+      view-timeline-axis: block;
+    }
+    .timeline-progress { --progress-tl: --timeline-track; animation: timeline-progress linear both; animation-timeline: var(--progress-tl); animation-range: contain 0% contain 96%; }
+    .timeline-marker { --marker-tl: view(); animation: timeline-marker linear both; animation-timeline: var(--marker-tl); animation-range: cover 0% cover 8%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .timeline-progress { transform: scaleY(var(--tl-progress, 1)); }
+  }
+}
+
+/* ---------- Hover / press micro-interactions ---------- */
+.btn svg { transition: transform 0.22s var(--ease-out); }
+.btn:active { transform: translateY(0) scale(0.97); }
+.chip-btn { transition: color 0.18s var(--ease-out), transform 0.18s var(--ease-out); }
+.chip-btn:active { transform: scale(0.95); }
+.search-input { transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s var(--ease-out); }
+.search-input:hover { border-color: color-mix(in oklab, var(--primary) 35%, var(--border)); }
+.search-input:focus-visible { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 16%, transparent); outline: none; }
+.nav-link { transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), transform 0.18s var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-lift {
+    transition: transform 0.34s var(--ease-out), border-color 0.34s var(--ease-out), box-shadow 0.34s var(--ease-out);
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--primary) 36%, var(--border));
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 24px 48px -20px color-mix(in oklab, var(--primary) 28%, transparent);
+  }
+  .card-lift:active { transform: translateY(-1px) scale(0.995); }
+  .btn:hover svg { transform: translateX(2px); }
+  .nav-link:hover { transform: translateY(-1px); }
+}
+
 @keyframes float-y {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -10px, 0); }
@@ -385,15 +542,26 @@ p {
 .animate-float { animation: float-y 6s ease-in-out infinite; }
 .animate-float-delayed { animation: float-y 7s ease-in-out 1.2s infinite; }
 
-/* View transitions */
+/* View transitions: shared-element morphs + soft root rise/fade */
+::view-transition-group(*) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(*), ::view-transition-new(*) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-out);
+}
 ::view-transition-old(root) {
-  animation: 180ms var(--ease-out) both vt-fade-out;
+  animation: 170ms var(--ease-out) both vt-fade-out;
 }
 ::view-transition-new(root) {
-  animation: 280ms var(--ease-out) 80ms both vt-fade-in;
+  animation: 320ms var(--ease-out) 50ms both vt-fade-in;
 }
-@keyframes vt-fade-out { to { opacity: 0; transform: translateY(-6px); } }
-@keyframes vt-fade-in { from { opacity: 0; transform: translateY(8px); } }
+::view-transition-group(site-header), ::view-transition-group(site-bg) {
+  animation: none;
+}
+@keyframes vt-fade-out { to { opacity: 0; transform: translate3d(0, -8px, 0); } }
+@keyframes vt-fade-in { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -402,7 +570,22 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    animation-timeline: none !important;
+    animation-range: normal !important;
   }
-  .js .reveal { opacity: 1 !important; transform: none !important; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .timeline-progress { transform: none !important; animation: none !important; }
+  .timeline-marker { animation: none !important; transform: translateY(-50%) !important; }
+  .hero-visual, .hero-orbit-layer, .hero-ring-spin, .hero-orbit, .hero-node, .marquee-track, .marquee-scroll, .site-bg::before {
+    animation: none !important;
+    transform: none !important;
+  }
+  .hero-node { opacity: 1 !important; }
+  .theme-toggle-icon { animation: none !important; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    animation-duration: 0s !important;
+  }
 }

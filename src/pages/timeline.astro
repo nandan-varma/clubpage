@@ -2,8 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Timeline from '@/components/Timeline';
-import type { TimelineEntry } from '@/components/Timeline';
+import Timeline from '@/components/Timeline.astro';
+import type { TimelineEntry } from '@/components/Timeline.astro';
 import { ArrowUpRight } from '@/components/icons';
 
 const timeline = (await getCollection('timeline')).sort((a, b) => a.data.year - b.data.year || a.data.order - b.data.order);
@@ -34,8 +34,8 @@ for (const entry of timeline) {
 <BaseLayout title="Timeline" description="Four years of Metarics — the club timeline from 2021 to 2024, plus BVRIT campus context for 1997–2024." ogImage="/og/timeline.png" ogImageAlt="Metarics timeline 2021 to 2024">
   <section class="pt-14 pb-10 sm:pt-20 sm:pb-14">
     <div class="container-shell">
-      <p class="eyebrow">Timeline · 2021—2024</p>
-      <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[0.96] tracking-[-0.04em]">
+      <p class="eyebrow" transition:name="page-eyebrow">Timeline · 2021—2024</p>
+      <h1 transition:name="page-title" class="mt-4 max-w-4xl font-display text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[0.96] tracking-[-0.04em]">
         Four years of<br /><span class="gradient-text">building Metarics.</span>
       </h1>
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -46,7 +46,7 @@ for (const entry of timeline) {
   <section class="pb-16 sm:pb-20">
     <div class="container-shell">
       <p class="eyebrow mb-8">Club timeline</p>
-      <Timeline client:load entries={entries} />
+      <Timeline entries={entries} />
     </div>
   </section>
   <section class="border-t border-border/70 py-16 sm:py-24" aria-labelledby="campus-heading">

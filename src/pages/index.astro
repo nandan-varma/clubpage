@@ -27,8 +27,8 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
   <section class="relative overflow-hidden pt-14 pb-10 sm:pt-20 sm:pb-14">
     <div class="container-shell grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
       <div class="max-w-2xl">
-        <p class="eyebrow">BVRIT Narsapur · CSE (Data Science) · 2021—2024</p>
-        <h1 class="mt-5 font-display text-[clamp(2.9rem,7.4vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.045em]">
+        <p class="eyebrow" transition:name="page-eyebrow">BVRIT Narsapur · CSE (Data Science) · 2021—2024</p>
+        <h1 transition:name="page-title" class="mt-5 font-display text-[clamp(2.9rem,7.4vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.045em]">
           Where data<br />
           <span class="gradient-text">meets builders.</span>
         </h1>
@@ -50,15 +50,17 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
     </div>
   </section>
 
-  <div class="overflow-hidden border-y border-border/70 bg-card/40 py-3" aria-hidden="true">
-    <div class="flex w-max gap-8 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground motion-safe:animate-[marquee-x_30s_linear_infinite]">
-      {[0, 1].map(() => (
-        <div class="flex gap-8">
-          {marqueeItems.map((item) => (
-            <span class="inline-flex items-center gap-8"><span>{item}</span><span class="size-1 rounded-full bg-accent/80" /></span>
-          ))}
-        </div>
-      ))}
+  <div class="marquee-band overflow-hidden border-y border-border/70 bg-card/40 py-3" aria-hidden="true">
+    <div class="marquee-scroll">
+      <div class="marquee-track flex w-max gap-8 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+        {[0, 1].map(() => (
+          <div class="flex gap-8">
+            {marqueeItems.map((item) => (
+              <span class="inline-flex items-center gap-8"><span>{item}</span><span class="size-1 rounded-full bg-accent/80" /></span>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 
@@ -84,7 +86,7 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
     <div class="container-shell">
       <SectionHeader eyebrow="Events & hackathons" title="Moments that moved campus" description="Promethean 2K22 during BVRIT's Silver Jubilee, a NetClan-sponsored data science hackathon, the club inauguration and a Smart India Hackathon team." actionHref="/events" actionLabel="All events" />
       <div class="mt-8 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
-        <article class="card-surface group relative flex min-h-[420px] flex-col overflow-hidden">
+        <article class="card-surface card-lift group relative flex min-h-[420px] flex-col overflow-hidden">
           <a href={`/events/${featured.id}`} class="flex h-full flex-col">
             <div class="relative aspect-[16/10] overflow-hidden bg-muted sm:aspect-[16/8]">
               <div class="absolute inset-0 bg-[linear-gradient(135deg,#071226_0%,#0d2348_45%,#17335c_100%)]" aria-hidden="true" />
@@ -98,7 +100,7 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
               </div>
               <div class="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
                 <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/75">{featured.data.dateLabel} · {featured.data.tags.slice(0, 2).join(' · ')}</p>
-                <h3 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{featured.data.title}</h3>
+                <h3 transition:name={`event-title-${featured.id}`} class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{featured.data.title}</h3>
                 <p class="mt-2 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">{featured.data.summary}</p>
               </div>
             </div>
@@ -113,7 +115,7 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
 
         <div class="flex flex-col gap-4">
           {otherEvents.map((event) => (
-            <a href={`/events/${event.id}`} class="card-surface group flex items-center gap-4 p-4 transition-transform duration-200 hover:-translate-y-0.5">
+            <a href={`/events/${event.id}`} class="card-surface card-lift group flex items-center gap-4 p-4">
               <div class="relative hidden size-20 shrink-0 overflow-hidden rounded-xl bg-muted sm:block">
                 {event.data.coverImage ? (
                   <img src={event.data.coverImage} alt="" width="120" height="120" loading="lazy" class="h-full w-full object-cover" />
@@ -123,7 +125,7 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
               </div>
               <div class="min-w-0 flex-1">
                 <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{event.data.dateLabel} · {event.data.type === 'hackathon' ? 'Hackathon' : event.data.type === 'community' ? 'Community' : 'Event'}</p>
-                <h3 class="mt-1 truncate font-display text-base font-semibold tracking-tight transition-colors group-hover:text-primary">{event.data.title}</h3>
+                <h3 transition:name={`event-title-${event.id}`} class="mt-1 truncate font-display text-base font-semibold tracking-tight transition-colors group-hover:text-primary">{event.data.title}</h3>
                 <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{event.data.summary}</p>
               </div>
               <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />

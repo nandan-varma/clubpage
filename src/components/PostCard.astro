@@ -10,7 +10,7 @@ interface Props {
 const { post } = Astro.props;
 const { data, id } = post;
 ---
-<article class="card-surface group h-full overflow-hidden">
+<article class="card-surface card-lift group h-full overflow-hidden">
   <a href={`/blog/${id}`} class="flex h-full flex-col">
     {data.coverImage && (
       <div class="aspect-[16/9] overflow-hidden bg-muted">
@@ -20,9 +20,15 @@ const { data, id } = post;
     <div class="flex flex-1 flex-col p-5 sm:p-6">
       <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
         {data.date && <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>}
-        {data.tags.map((tag) => <span class="badge normal-case">{tag}</span>)}
+        {data.tags.map((tag, index) =>
+          index === 0 ? (
+            <span class="badge normal-case" transition:name={`post-tag-${id}`}>{tag}</span>
+          ) : (
+            <span class="badge normal-case">{tag}</span>
+          ),
+        )}
       </div>
-      <h2 class="mt-3 font-display text-xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-primary sm:text-2xl">{data.title}</h2>
+      <h2 transition:name={`post-title-${id}`} class="mt-3 font-display text-xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-primary sm:text-2xl">{data.title}</h2>
       <p class="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">{data.description}</p>
       <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">Read note <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" /></span>
     </div>

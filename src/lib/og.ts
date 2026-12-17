@@ -17,12 +17,12 @@ function h(type: string, props: Record<string, unknown>, ...children: unknown[])
 
 let fontsCache: Array<{ name: string; data: Buffer; weight: 400 | 500 | 700; style: 'normal' }> | null = null;
 
-let avatarCache: string | null = null;
-function loadAvatarDataUri() {
-  if (avatarCache) return avatarCache;
-  const file = path.join(process.cwd(), 'public/images/metarics-avatar.png');
-  avatarCache = `data:image/png;base64,${fs.readFileSync(file).toString('base64')}`;
-  return avatarCache;
+let logoCache: string | null = null;
+function loadLogoDataUri() {
+  if (logoCache) return logoCache;
+  const file = path.join(process.cwd(), 'public/images/metarics-logo.png');
+  logoCache = `data:image/png;base64,${fs.readFileSync(file).toString('base64')}`;
+  return logoCache;
 }
 
 function loadFonts() {
@@ -102,12 +102,27 @@ export async function renderOg({
     h(
       'div',
       { style: { display: 'flex', alignItems: 'center', gap: '18px', position: 'relative' } },
-      h('img', {
-        src: loadAvatarDataUri(),
-        width: 64,
-        height: 64,
-        style: { width: '64px', height: '64px', borderRadius: '18px' },
-      }),
+      h(
+        'div',
+        {
+          style: {
+            width: '72px',
+            height: '72px',
+            borderRadius: '9999px',
+            background: '#ffffff',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 0 0 1px rgba(148, 163, 184, 0.35)',
+          },
+        },
+        h('img', {
+          src: loadLogoDataUri(),
+          width: 60,
+          height: 60,
+          style: { width: '60px', height: '60px' },
+        })
+      ),
       h(
         'div',
         { style: { display: 'flex', flexDirection: 'column', gap: '2px' } },
