@@ -1,19 +1,16 @@
 import { defineConfig } from "vite";
 import vinext from "vinext";
-import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adapter";
-import { cloudflare } from "@cloudflare/vite-plugin";
 import { createHash } from "node:crypto";
 import { patchCssModules } from "vite-css-modules";
 import path from "node:path";
 
+// Pages-only static export (next.config.js sets output: "export").
+// disableAppRouter lets vinext build without @cloudflare/vite-plugin even though
+// cloudflare.config.ts exists for `cf deploy dist/client`.
 export default defineConfig({
   plugins: [
     patchCssModules({ exportMode: "default" }),
-    vinext({
-      cache: { cdn: staticAssetsAdapter() },
-      prerender: { routes: "*" },
-    }),
-    cloudflare(),
+    vinext({ disableAppRouter: true }),
   ],
   css: {
     modules: {

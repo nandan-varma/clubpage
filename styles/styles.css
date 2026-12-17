@@ -23,10 +23,6 @@ body {
     color: #041433
 }
 
-.user-info {
-    left: 0%;
-}
-
 .navbar {
     background-color: transparent;
     padding: 1.375rem 0;
@@ -56,54 +52,6 @@ body {
 
 .navbar-nav .btn {
     min-width: 145px
-}
-
-.nav-user-profile {
-    border-radius: 50% 50%;
-    max-width: 3.785rem;
-    height: auto;
-    box-shadow: 0 0 4px 0 #b3bac7
-}
-
-.nav-item.dropdown .dropdown-toggle {
-    margin: 0
-}
-
-.nav-item.dropdown .dropdown-name {
-    font-weight: 600
-}
-
-.nav-item.dropdown .router-link-exact-active {
-    border: 0
-}
-
-.nav-item.dropdown .dropdown-menu {
-    box-shadow: 0 0 4px 0 #b3bac7
-}
-
-.nav-item.dropdown .dropdown-header {
-    border-bottom: 1px solid #b3bac7;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #041433
-}
-
-.nav-item.dropdown .dropdown-item {
-    border-bottom: 1px solid #b3bac7;
-    padding: .55rem 1.5rem
-}
-
-.nav-item.dropdown .dropdown-item .icon {
-    margin-right: 8px;
-    vertical-align: middle
-}
-
-.nav-item.dropdown .dropdown-item:first-child:hover {
-    background: inherit
-}
-
-.nav-item.dropdown .dropdown-item:last-child {
-    border-bottom: 0
 }
 
 .navbar {
@@ -202,16 +150,6 @@ body {
         vertical-align: middle;
         color: #041433
     }
-
-    .navbar-nav .user-info img {
-        margin-right: 1em
-    }
-
-    .navbar-nav .btn-link {
-        padding: 0;
-        color: #041433;
-        min-width: 0
-    }
 }
 
 .logo {
@@ -307,30 +245,6 @@ body {
 
 pre {
     width: 100%
-}
-
-.profile-header {
-    text-align: center;
-    margin-bottom: 3rem
-}
-
-.profile-header .lead {
-    font-size: 1.25rem
-}
-
-.profile-header .profile-picture {
-    box-shadow: 0 0 4px 0 #b3bac7;
-    margin-bottom: 1.5rem
-}
-
-@media (min-width:768px) {
-    .profile-header {
-        text-align: left
-    }
-
-    .profile-header .profile-picture {
-        margin-bottom: inherit
-    }
 }
 
 .result-block-container {

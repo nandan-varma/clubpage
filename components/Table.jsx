@@ -1,5 +1,4 @@
 import { Row, Col } from 'reactstrap';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import PostPreview from './post-preview'
 
