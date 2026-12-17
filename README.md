@@ -17,10 +17,10 @@ Open [http://localhost:3000](http://localhost:3000) with your browser.
 For the Cloudflare Worker runtime:
 
 ```bash
-npm run dev:vinext     # Vite dev server on port 3001
-npm run build:vinext   # Production build + prerender
-npm run start:vinext   # Preview the built Worker
-npm run deploy:vinext  # Deploy with vinext-cloudflare
+npm run dev     # Vite dev server on port 3001
+npm run build   # Production build + prerender
+npm run start   # Preview the built Worker
+npm run deploy  # Deploy with vinext-cloudflare
 ```
 
 Blog posts live in `blogposts/` and events in `events/`; both are bundled at

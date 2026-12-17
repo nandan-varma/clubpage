@@ -22,8 +22,8 @@ export default defineConfig(({ mode }) => {
         ASSETS: bindings.assets(),
         APP_BASE_URL: bindings.text(siteUrl),
         // Placeholder values: replace with the club's Auth0 tenant domain and client ID.
-        AUTH0_DOMAIN: bindings.text("example.auth0.com"),
-        AUTH0_CLIENT_ID: bindings.text("your-auth0-client-id"),
+        AUTH0_DOMAIN: bindings.text("metarics.jp.auth0.com"),
+        AUTH0_CLIENT_ID: bindings.text("EOZ52yPQ5m2JJ6gLZWPW4V9M9TV4jdG0"),
         AUTH0_CLIENT_SECRET: bindings.secret(),
         AUTH0_SECRET: bindings.secret(),
       },
