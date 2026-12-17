@@ -29,7 +29,9 @@
     "**/*.ts",
     "**/*.tsx",
     "components/post-preview.jsx",
-    "components/more-stories.jsx"
+    "components/more-stories.jsx",
+    ".cloudflare/types",
+    "**/*.d.ts"
   ],
   "exclude": [
     "node_modules"

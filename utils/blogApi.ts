@@ -1,36 +1,43 @@
-import fs from 'fs'
-import { join } from 'path'
 import matter from 'gray-matter'
 
-const postsDirectory = join(process.cwd(), 'blogposts')
+// Posts are inlined at build time so the Worker never needs filesystem access.
+const postFiles = import.meta.glob('../blogposts/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>
+
+const posts = Object.entries(postFiles).map(([file, source]) => {
+  const slug = file.split('/').pop()!.replace(/\.md$/, '')
+  const { data, content } = matter(source)
+  return { slug, data, content }
+})
 
 export function getPostSlugs() {
-  return fs.readdirSync(postsDirectory)
+  return posts.map((post) => `${post.slug}.md`)
 }
 
 export function getPostBySlug(slug: string, fields: string[] = []) {
   const realSlug = slug.replace(/\.md$/, '')
-  const fullPath = join(postsDirectory, `${realSlug}.md`)
-  const fileContents = fs.readFileSync(fullPath, 'utf8')
-  const { data, content } = matter(fileContents)
+  const post = posts.find((entry) => entry.slug === realSlug)
+  if (!post) return {}
 
   type Items = {
-    [key: string]: string
+    [key: string]: any
   }
 
   const items: Items = {}
 
-  // Ensure only the minimal needed data is exposed
   fields.forEach((field) => {
     if (field === 'slug') {
       items[field] = realSlug
     }
     if (field === 'content') {
-      items[field] = content
+      items[field] = post.content
     }
 
-    if (typeof data[field] !== 'undefined') {
-      items[field] = data[field]
+    if (typeof post.data[field] !== 'undefined') {
+      items[field] = post.data[field]
     }
   })
 
@@ -38,10 +45,7 @@ export function getPostBySlug(slug: string, fields: string[] = []) {
 }
 
 export function getAllPosts(fields: string[] = []) {
-  const slugs = getPostSlugs()
-  const posts = slugs
-    .map((slug) => getPostBySlug(slug, fields))
-    // sort posts by date in descending order
-    .sort((post1, post2) => (post1.date > post2.date ? -1 : 1))
   return posts
+    .map((post) => getPostBySlug(post.slug, fields))
+    .sort((post1, post2) => (post1.date > post2.date ? -1 : 1))
 }
