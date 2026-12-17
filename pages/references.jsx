@@ -9,7 +9,7 @@ export default function Events({ allPosts }) {
     </>
   )
 }
-  export const getServerSideProps = async () => {
+  export const getStaticProps = async () => {
     const allPosts = getAllPosts([
       'title',
       'date',

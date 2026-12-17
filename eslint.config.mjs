@@ -1,12 +1,38 @@
-import coreWebVitals from "eslint-config-next/core-web-vitals";
+import js from "@eslint/js";
+import reactHooks from "eslint-plugin-react-hooks";
+import globals from "globals";
+import tseslint from "typescript-eslint";
 
-const config = [
-  ...coreWebVitals,
+export default tseslint.config(
   {
-    rules: {
-      "react-hooks/set-state-in-effect": "off",
-    },
+    ignores: [
+      "dist/**",
+      ".vinext/**",
+      ".cloudflare/**",
+      ".next/**",
+      "node_modules/**",
+    ],
   },
-];
-
-export default config;
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  reactHooks.configs.flat["recommended-latest"],
+  {
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+    },
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_", caughtErrors: "none" },
+      ],
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/immutability": "off",
+      "react-hooks/purity": "off",
+    },
+  }
+);
