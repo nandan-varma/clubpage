@@ -4,8 +4,9 @@ export default defineConfig({
   worker: {
     name: "clubpage",
     compatibilityDate: "2026-12-17",
-    domains: ["club.nandanvarma.com"],
+    domains: ["metarics.nandanvarma.com"],
     assets: {
+      htmlHandling: "drop-trailing-slash",
       notFoundHandling: "404-page",
     },
   },

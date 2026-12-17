@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostCard from '@/components/PostCard.astro';
+
+const posts = (await getCollection('posts')).sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
+---
+<BaseLayout title="Blog" description="Notes and updates from Metarics — guides, community notes and stories from the Data Science club of BVRIT Narsapur." ogImage="/og/blog.png" ogImageAlt="Metarics notes and updates">
+  <section class="pt-14 pb-10 sm:pt-20 sm:pb-14">
+    <div class="container-shell">
+      <p class="eyebrow">Writing & updates</p>
+      <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[0.96] tracking-[-0.04em]">
+        Notes from<br /><span class="gradient-text">the club.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Guides, updates and thoughts from the Metarics community.
+      </p>
+    </div>
+  </section>
+  <section class="pb-24 sm:pb-32">
+    <div class="container-shell">
+      <div class="grid gap-5 sm:grid-cols-2">
+        {posts.map((post, index) => (
+          <div class="reveal" style={`--reveal-delay: ${index * 90}ms`}>
+            <PostCard post={post} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

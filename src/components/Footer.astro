@@ -1,0 +1,55 @@
+---
+import { Github, Instagram, ArrowUpRight } from '@/components/icons';
+import { site, navLinks } from '@/content/site';
+
+const iconMap = {
+  github: Github,
+  instagram: Instagram,
+} as const;
+---
+<footer class="mt-8 border-t border-border/70">
+  <div class="container-shell py-12 sm:py-16">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr]">
+      <div class="max-w-md">
+        <a href="/" class="inline-flex items-center gap-3" aria-label="Metarics home">
+          <img src="/images/metarics-avatar.png" alt="" width="36" height="36" class="size-9 rounded-xl border border-border" />
+          <span class="font-display text-lg font-bold">Metarics</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+          {site.tagline} The Data Science club of BVRIT Narsapur — CSE (Data Science) department, active 2021–2024.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-8 text-sm">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Explore</p>
+          <ul class="mt-4 space-y-2.5">
+            {navLinks.map((link) => (
+              <li><a class="text-foreground/80 transition-colors hover:text-primary" href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Connect</p>
+          <ul class="mt-4 space-y-2.5">
+            {site.socials.map((social) => {
+              const Icon = iconMap[social.icon as keyof typeof iconMap];
+              return (
+                <li>
+                  <a class="inline-flex items-center gap-2 text-foreground/80 transition-colors hover:text-primary" href={social.href} target="_blank" rel="noopener noreferrer">
+                    <Icon className="size-4" aria-hidden="true" />
+                    {social.label}
+                    <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col gap-3 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2021–2024 Metarics · BVRIT Narsapur · CSE (Data Science)</p>
+      <p>Technical coordination by <a class="link-underline" href="https://github.com/nandan-varma" target="_blank" rel="noopener noreferrer">Nandan Varma</a></p>
+    </div>
+  </div>
+</footer>
