@@ -46,8 +46,10 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" href="/images/metarics-avatar.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/images/metarics-avatar.png" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href={spaceGrotesk700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={dmSans400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={dmSans500} as="font" type="font/woff2" crossorigin />
@@ -70,19 +72,57 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <script is:inline>
       (function () {
+        var STORAGE_KEY = 'metarics-theme';
+        var root = document.documentElement;
+        function readStored() {
+          try {
+            var value = localStorage.getItem(STORAGE_KEY);
+            return value === 'dark' || value === 'light' ? value : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        function preferred() {
+          var stored = readStored();
+          if (stored) return stored;
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        function applyTheme(doc, theme) {
+          var el = doc.documentElement;
+          var dark = theme === 'dark';
+          el.classList.toggle('dark', dark);
+          el.setAttribute('data-theme', theme);
+          el.style.colorScheme = theme;
+        }
+        applyTheme(document, preferred());
+        root.classList.add('js');
+
+        // Apply the active theme to the incoming document before ClientRouter swaps it in,
+        // so dark/light never flashes or resets across View Transitions.
+        document.addEventListener('astro:before-swap', function (event) {
+          applyTheme(event.newDocument, root.classList.contains('dark') ? 'dark' : 'light');
+        });
+        document.addEventListener('astro:after-swap', function () {
+          var theme = root.classList.contains('dark') ? 'dark' : 'light';
+          root.style.colorScheme = theme;
+          document.dispatchEvent(new CustomEvent('metarics:themechange', { detail: theme }));
+        });
+        // Follow the OS theme only while the visitor has not made an explicit choice.
         try {
-          var stored = localStorage.getItem('metarics-theme');
-          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.classList.toggle('dark', dark);
+          window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (event) {
+            if (readStored()) return;
+            var next = event.matches ? 'dark' : 'light';
+            applyTheme(document, next);
+            document.dispatchEvent(new CustomEvent('metarics:themechange', { detail: next }));
+          });
         } catch (e) {}
-        document.documentElement.classList.add('js');
       })();
     </script>
     <ClientRouter />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="site-bg" aria-hidden="true"></div>
+    <div class="site-bg" aria-hidden="true" transition:persist="site-bg"></div>
     <Header />
     <main id="main">
       <slot />
@@ -107,8 +147,21 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
           }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
           els.forEach(function (el) { io.observe(el); });
         }
+        function syncActiveNav() {
+          var path = window.location.pathname.replace(/\/$/, '') || '/';
+          document.querySelectorAll('[data-nav-link]').forEach(function (link) {
+            var href = link.getAttribute('data-nav-link');
+            var active = href === '/' ? path === '/' : (path === href || path.indexOf(href + '/') === 0);
+            if (active) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          });
+        }
         initReveal();
-        document.addEventListener('astro:page-load', initReveal);
+        syncActiveNav();
+        document.addEventListener('astro:page-load', function () {
+          initReveal();
+          syncActiveNav();
+        });
       })();
     </script>
   </body>

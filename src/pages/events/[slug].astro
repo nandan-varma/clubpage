@@ -24,22 +24,26 @@ const typeLabel = event.data.type === 'hackathon' ? 'Hackathon' : event.data.typ
   <article>
     <div class="container-shell pt-8 sm:pt-12">
       <a href="/events" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"><ArrowLeft className="size-4" aria-hidden="true" /> All events</a>
-      <div class="mt-6 flex flex-wrap items-center gap-2">
+      <div transition:name={`event-cover-${event.id}`} class="relative mt-6 aspect-[16/7] overflow-hidden rounded-3xl border border-border shadow-card sm:aspect-[16/5]">
+        {event.data.coverImage ? (
+          <img src={event.data.coverImage} alt={event.data.coverAlt ?? event.data.title} width="1200" height="700" fetchpriority="high" class="h-full w-full object-cover" />
+        ) : (
+          <div class="relative h-full w-full overflow-hidden bg-[radial-gradient(circle_at_30%_20%,var(--glow-a),transparent_65%),radial-gradient(circle_at_80%_80%,var(--glow-b),transparent_60%)]" aria-hidden="true">
+            <div class="absolute -right-16 -top-20 size-72 rounded-full border border-primary/15 sm:size-96" />
+            <div class="absolute -right-4 -top-8 size-52 rounded-full border border-dashed border-primary/20 motion-safe:animate-[spin_60s_linear_infinite] sm:size-72" />
+            <span class="absolute left-6 top-6 rounded-full bg-background/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-foreground backdrop-blur sm:left-8 sm:top-8">{typeLabel}</span>
+            <span class="absolute bottom-4 right-6 font-display text-[clamp(4rem,12vw,8rem)] font-bold leading-none tracking-[-0.05em] text-primary/20 sm:bottom-6 sm:right-9">{event.data.year}</span>
+          </div>
+        )}
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-2">
         <span class="badge bg-primary/10 text-primary">{typeLabel}</span>
         <span class="badge"><CalendarDays className="size-3.5" aria-hidden="true" />{event.data.dateLabel ?? event.data.year}</span>
         {event.data.role && <span class="badge">{event.data.role}</span>}
       </div>
-      <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.3rem,5.4vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.04em]">{event.data.title}</h1>
+      <h1 transition:name={`event-title-${event.id}`} class="mt-4 max-w-4xl font-display text-[clamp(2.3rem,5.4vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.04em]">{event.data.title}</h1>
       <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{event.data.summary}</p>
     </div>
-
-    {event.data.coverImage && (
-      <div class="container-shell mt-8">
-        <div class="overflow-hidden rounded-3xl border border-border bg-muted shadow-card">
-          <img src={event.data.coverImage} alt={event.data.coverAlt ?? event.data.title} width="1200" height="700" fetchpriority="high" class="max-h-[520px] w-full object-cover" />
-        </div>
-      </div>
-    )}
 
     <div class="container-shell mt-10 grid gap-10 pb-20 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:pb-28">
       <div class="min-w-0">

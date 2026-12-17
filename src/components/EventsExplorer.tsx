@@ -1,4 +1,5 @@
 import { useDeferredValue, useState } from "react";
+import type { CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {ArrowUpRight, CalendarDays, Search, SlidersHorizontal} from
   '@/components/icons';
@@ -64,7 +65,7 @@ export default function EventsExplorer({ events }: { events: EventItem[] }) {
                 type="button"
                 onClick={() => setFilter(option.value)}
                 aria-pressed={active}
-                className={"relative min-h-10 cursor-pointer rounded-full px-3.5 text-sm font-medium transition-colors " + (active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
+                className={"chip-btn relative min-h-10 cursor-pointer rounded-full px-3.5 text-sm font-medium " + (active ? "text-primary-foreground" : "text-muted-foreground hover:-translate-y-0.5 hover:text-foreground")}
               >
                 {active && (
                   <motion.span layoutId="events-filter-pill" className="absolute inset-0 rounded-full bg-primary" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }} />
@@ -85,7 +86,7 @@ export default function EventsExplorer({ events }: { events: EventItem[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search events, hackathons, tags…"
-            className="min-h-11 w-full rounded-xl border border-border bg-background/70 py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary"
+            className="search-input min-h-11 w-full rounded-xl border border-border bg-background/70 py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground"
           />
         </label>
       </div>
@@ -96,17 +97,18 @@ export default function EventsExplorer({ events }: { events: EventItem[] }) {
 
       <motion.div layout={!reduce} className="mt-4 grid gap-5 sm:grid-cols-2">
         <AnimatePresence initial={false} mode="popLayout">
-          {filtered.map((event) => (
+          {filtered.map((event, index) => (
             <motion.article
               key={event.id}
               layout={!reduce}
-              initial={false}
+              initial={reduce ? false : { opacity: 0, y: 14, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -8 }}
-              transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 30 }}
-              className="card-surface group overflow-hidden"
+              transition={reduce ? { duration: 0 } : { duration: 0.28, delay: Math.min(index * 0.045, 0.18), ease: [0.22, 1, 0.36, 1] }}
+              className="card-surface card-lift group overflow-hidden"
             >
               <a href={`/events/${event.id}`} className="flex h-full flex-col">
-                <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                <div style={{ viewTransitionName: `event-cover-${event.id}` } as CSSProperties} className="relative aspect-[16/10] overflow-hidden bg-muted">
                   {event.coverImage ? (
                     <img
                       src={event.coverImage}
@@ -134,7 +136,7 @@ export default function EventsExplorer({ events }: { events: EventItem[] }) {
                     )}
                     {event.role && <span>{event.role}</span>}
                   </div>
-                  <h2 className="mt-2.5 font-display text-xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-primary sm:text-2xl">{event.title}</h2>
+                  <h2 style={{ viewTransitionName: `event-title-${event.id}` } as CSSProperties} className="mt-2.5 font-display text-xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-primary sm:text-2xl">{event.title}</h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{event.summary}</p>
                   {event.stats.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-2">
