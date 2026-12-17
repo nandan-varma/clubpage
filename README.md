@@ -28,9 +28,8 @@ npm run deploy      # cf deploy dist (run build first)
 - `src/content/site.ts` — verified structured content (impact metrics, roles,
   BVRIT facts, GitHub/Instagram links).
 - `src/content/placeholders.ts` — the single file for unverified or omitted
-  content (attendance, winners, speakers, other team members, photos, and
-  verified campus items still missing a source URL). Nothing in it renders on
-  the site.
+  content (attendance, winners, speakers, other team members, photos, NetClan
+  outcome). Nothing in it renders on the site.
 - `src/pages/og/[...slug].png.ts` — build-time OG images for every page, event
   and post (`satori` + `sharp`).
 - `public/_headers` — immutable caching for hashed `/_astro/*` assets.

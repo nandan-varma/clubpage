@@ -16,7 +16,7 @@ export const getStaticPaths = (async () => {
     { slug: 'home', title: 'Where data meets builders.', eyebrow: 'Metarics · Data Science Club', subtitle: 'BVRIT Narsapur · CSE (Data Science) · 2021—2024' },
     { slug: 'about', title: 'About Metarics', eyebrow: 'The club', subtitle: 'Data Science Club · BVRIT Narsapur · 2021—2024' },
     { slug: 'timeline', title: '2021 → 2024', eyebrow: 'Timeline', subtitle: 'Four years of building Metarics at BVRIT Narsapur.' },
-    { slug: 'events', title: 'Events & Hackathons', eyebrow: 'What we hosted', subtitle: 'Campus festivals, data science hackathons and community events.' },
+    { slug: 'events', title: 'Events & Hackathons', eyebrow: 'Events & hackathons', subtitle: 'Promethean 2K22, the NetClan hackathon, the club inauguration and Smart India Hackathon.' },
     { slug: 'blog', title: 'Notes & Updates', eyebrow: 'Writing', subtitle: 'Guides, updates and notes from the Metarics community.' },
     { slug: '404', title: 'Page not found', eyebrow: '404', subtitle: 'This page drifted out of the dataset.' },
   ];

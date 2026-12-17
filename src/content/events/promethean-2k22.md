@@ -5,6 +5,7 @@ year: 2022
 type: event
 dateLabel: '12–13 October 2022'
 sources:
+  - label: 'Metarics club post: "Promethean" (22 February 2023, archived)'
   - label: 'BVRIT: Promethean 2K22 scheduled 12 & 13 Oct 2022'
     url: 'https://bvrit.ac.in/latest-news/promethean-2k22-is-scheduled-on-12-10-2022-and-13-10-2022'
   - label: 'BVRIT: Silver Jubilee celebrations 11–16 Oct 2022'

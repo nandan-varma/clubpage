@@ -6,9 +6,9 @@ import {ArrowRight, BookOpen, Check, Compass, HeartHandshake, Layers, Sparkles, 
   '@/components/icons';
 
 const values = [
-  { icon: Layers, title: 'Learn by building', description: 'We turn ideas into websites, apps and experiments — and learn the tools by shipping with them.' },
+  { icon: Layers, title: 'Learn by building', description: "Students share knowledge and skills through events, workshops and building the club's websites." },
   { icon: Users, title: 'Open to everyone', description: 'Metarics is open to all students, regardless of major or area of study.' },
-  { icon: HeartHandshake, title: 'Grow together', description: 'We create a supportive community where students can connect, ask questions and share what they know.' },
+  { icon: HeartHandshake, title: 'Grow together', description: 'A community where students can connect, learn and share their knowledge with others.' },
 ];
 ---
 <BaseLayout title="About" description="Metarics is the Data Science club of BVRIT Narsapur (CSE — Data Science department), active from 2021 to 2024. Meet the club, its mission and its leadership." ogImage="/og/about.png" ogImageAlt="About Metarics — Data Science Club, BVRIT Narsapur">
@@ -19,7 +19,7 @@ const values = [
         A club for curious minds<br /><span class="gradient-text">who learn by making.</span>
       </h1>
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Metarics is the {"Data Science"} club of <strong class="text-foreground">{site.college}</strong>, in the <strong class="text-foreground">{site.department}</strong> department. Active from {site.years}, the club brought students together to share knowledge, host events and build real things with data. <span class="text-foreground">“{site.tagline}”</span>
+        Metarics is the {"Data Science"} club of <strong class="text-foreground">{site.college}</strong>, in the <strong class="text-foreground">{site.department}</strong> department. Active from {site.years}, the club brought students together to share knowledge and skills through events and workshops. <span class="text-foreground">“{site.tagline}”</span>
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="/timeline" class="btn btn-primary">See the timeline <ArrowRight className="size-4" aria-hidden="true" /></a>
@@ -38,13 +38,13 @@ const values = [
             Metarics exists to give students a place to come together and share their knowledge and skills. We aim to create opportunities for students to enhance their academic and personal growth through events, workshops and other activities.
           </p>
           <p>
-            The club offers a diverse range of events — from hackathons and coding challenges to cultural fests and social events — so students can learn new skills, meet like-minded people and have fun together.
+            The club offered a diverse range of events — from hackathons and coding challenges to cultural fests and social events — so students could learn new skills, meet like-minded people and have fun together.
           </p>
           <p>
             Our goal is to foster a community of passionate individuals eager to learn, grow and share their knowledge with others. We believe that by working together, we can create a positive impact on our college and beyond.
           </p>
           <p>
-            The club's GitHub organization was created on 29 December 2022, followed by its first website, metarics.github.io (a static PWA), and an Astro website with a blog launched in February 2023. From 2021 through to 2024, Metarics grew into a campus home for data science.
+            The club's GitHub organization was created on 29 December 2022, followed by its first website, metarics.github.io (a static PWA), and an Astro website with a blog publishing posts from February 2023. The club was active from 2021 through to 2024.
           </p>
         </div>
       </div>
@@ -67,7 +67,7 @@ const values = [
 
   <section class="section pt-0">
     <div class="container-shell">
-      <SectionHeader eyebrow="What we value" title="The club's operating system" description="Three ideas that shaped how Metarics worked." />
+      <SectionHeader eyebrow="What we value" title="The club's operating system" description="Three themes from the club's own description of itself." />
       <div class="mt-8 grid gap-4 sm:grid-cols-3">
         {values.map((value, index) => {
           const Icon = value.icon;
@@ -111,7 +111,7 @@ const values = [
       </div>
       <p class="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
         <BookOpen className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-        The club's public record is documented through its GitHub organization and Instagram.
+        You can find the club's public record on its GitHub organization and Instagram.
       </p>
     </div>
   </section>
@@ -128,7 +128,7 @@ const values = [
         ))}
       </div>
       <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/events" class="btn btn-primary">See what we hosted <Sparkles className="size-4" aria-hidden="true" /></a>
+        <a href="/events" class="btn btn-primary">Explore events <Sparkles className="size-4" aria-hidden="true" /></a>
         <a href="/timeline" class="btn btn-outline">Explore the timeline</a>
       </div>
     </div>

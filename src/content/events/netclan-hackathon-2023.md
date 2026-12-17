@@ -1,9 +1,11 @@
 ---
 title: NetClan Data Science Hackathon — Project Flow
-summary: 'A two-day hackathon on data science techniques and project flow, held on 22–23 February 2023 and sponsored by NetClan.'
+summary: 'The club announced a two-day hackathon on data science techniques and project flow, sponsored by NetClan and scheduled for 22–23 February 2023.'
 year: 2023
 type: hackathon
 dateLabel: '22–23 February 2023'
+sources:
+  - label: 'Metarics club post, 22 February 2023 (archived)'
 tags:
   - NetClan
   - Data Science
@@ -16,16 +18,15 @@ stats:
   - label: Sponsor
     value: NetClan
   - label: Prizes
-    value: Cash prizes for winners
+    value: 'Cash prizes (announced)'
 order: 2
 ---
 
-Are you passionate about data science and want to showcase your skills? We hosted a two-day hackathon on data science techniques and project flow on **22–23 February 2023**, sponsored by **NetClan**.
+On **22 February 2023**, Metarics announced a two-day hackathon on data science techniques and project flow, scheduled for **22–23 February 2023** and sponsored by **NetClan**. The announcement described the event as open to all students, professionals and anyone interested in data science.
 
-The hackathon focused on project flow and the data science techniques used in industry. Participants learned about the latest tools and techniques used by professionals to build data-driven solutions. The event was open to all students, professionals, and anyone interested in data science.
+## What the announcement described
 
-As a participant, you received a participation certificate to add to your portfolio or résumé, and had the opportunity to network with professionals and peers in the industry.
-
-Hackathon winners received **cash prizes**, courtesy of our sponsor NetClan — a leading provider of data-driven solutions whose support of the event reflected a commitment to developing the next generation of data scientists.
-
-To participate, all you needed was an interest in data science and a willingness to learn. No prior experience was required: participants from all backgrounds and skill levels were welcome.
+- A focus on **project flow** and the data science techniques used in industry, including the latest tools used by professionals to build data-driven solutions.
+- A **participation certificate** for participants, and the chance to network with professionals and peers.
+- **Cash prizes** for hackathon winners, courtesy of sponsor NetClan.
+- No prior experience required — participants from all backgrounds and skill levels were welcome.

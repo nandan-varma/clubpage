@@ -1,9 +1,11 @@
 ---
 year: 2021
 title: 'Technical Coordinator, Metarics'
-summary: 'Nandan Varma begins a four-year term leading the technical work of the Metarics Data Science Club at BVRIT Narsapur.'
+summary: 'Nandan Varma served as Technical Coordinator of the Metarics Data Science Club at BVRIT Narsapur from 2021 to 2024.'
 kind: leadership
 dateLabel: '2021–2024'
+sources:
+  - label: 'Owner résumé (Nandan Varma)'
 order: 1
 highlight: true
 ---

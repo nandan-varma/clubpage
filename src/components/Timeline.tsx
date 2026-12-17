@@ -11,7 +11,7 @@ export interface TimelineEntry {
   kind: string;
   dateLabel?: string;
   highlight: boolean;
-  sources?: { label: string; url: string }[];
+  sources?: { label: string; url?: string }[];
   html: string;
 }
 
@@ -96,11 +96,15 @@ export default function Timeline({ entries }: { entries: TimelineEntry[] }) {
                         )}
                         {entry.sources && entry.sources.length > 0 && (
                           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-border/70 pt-3">
-                            {entry.sources.map((source) => (
-                              <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline">
-                                {source.label} <ArrowUpRight className="size-3" aria-hidden="true" />
-                              </a>
-                            ))}
+                            {entry.sources.map((source) =>
+                              source.url ? (
+                                <a key={source.label} href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline">
+                                  {source.label} <ArrowUpRight className="size-3" aria-hidden="true" />
+                                </a>
+                              ) : (
+                                <span key={source.label} className="text-[11px] text-muted-foreground">{source.label}</span>
+                              ),
+                            )}
                           </div>
                         )}
                       </article>

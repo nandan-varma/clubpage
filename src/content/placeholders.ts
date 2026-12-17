@@ -1,8 +1,8 @@
 /**
- * PLACEHOLDERS — the single source of unverified / omitted content.
+ * PLACEHOLDERS — the single source of unverified content.
  *
- * Everything in this file is a placeholder or deliberately omitted pending
- * verified sources. None of it is rendered on the site.
+ * Everything in this file is unverified and deliberately omitted. None of it is
+ * rendered on the site.
  */
 export const PLACEHOLDERS = {
   unverifiedOmitted: {
@@ -11,6 +11,7 @@ export const PLACEHOLDERS = {
     speakers: 'Not shown — unverified guest speakers.',
     teamMembers: "Not shown — only the owner's roles are published; other members' names are unverified.",
     photos: 'Not shown — no verified club photos/archive images are available yet. Old posters/covers contained contact details and are omitted.',
+    netclanOutcome: 'Not shown — the club post was an announcement for 22–23 February 2023; no verified report of attendance, winners or outcome is available.',
   },
   club: {
     foundingDate: null as string | null,
@@ -30,17 +31,6 @@ export const PLACEHOLDERS = {
     inauguration: {
       venue: null as string | null,
     },
-  },
-  campus: {
-    // Verified by the researcher but missing a source URL in the brief, so omitted from the page.
-    itemsMissingSourceUrl: [
-      { year: 2021, dateLabel: '26 June 2021', title: 'IT webinar: Career in Data Science and AI' },
-      { year: 2022, dateLabel: '21–25 June 2022', title: '5-day workshop: Data Science & ML using Python 3' },
-      { year: 2022, dateLabel: '23 November 2022', title: 'ML hands-on session by Aveen Dayal (IIT Hyderabad)' },
-      { year: 2023, dateLabel: '22 September 2023', title: 'AI/ML workshop' },
-      { year: 2023, dateLabel: '2023', title: 'M.Tech Data Sciences started (intake 12)' },
-      { year: 2024, dateLabel: '4–5 September 2024', title: 'Smart India Internal Hackathon (top 30 teams forwarded to SIH)' },
-    ],
   },
   bvrit: {
     affiliation: null as string | null,

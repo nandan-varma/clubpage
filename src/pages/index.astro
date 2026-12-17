@@ -33,7 +33,7 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
           <span class="gradient-text">meets builders.</span>
         </h1>
         <p class="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Metarics is the Data Science club of BVRIT Narsapur — a student community that learned by making, hosted hackathons and campus festivals, and shipped real projects together.
+          Metarics is the Data Science club of BVRIT Narsapur — a student community where data science enthusiasts chill, sharing knowledge and skills through events and workshops.
         </p>
         <div class="mt-7 flex flex-wrap items-center gap-3">
           <a href="/events" class="btn btn-primary">Explore events <ArrowRight className="size-4" aria-hidden="true" /></a>
@@ -64,7 +64,7 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
 
   <section class="section pt-14 sm:pt-20" aria-labelledby="impact-heading">
     <div class="container-shell">
-      <SectionHeader eyebrow="Impact at a glance" title="Small team. Real momentum." description="Numbers from four years of building the club's technical work and evaluating student projects." />
+      <SectionHeader eyebrow="Impact at a glance" title="The record in numbers" description="Numbers from the Technical Coordinator term (2021–2024) and the Smart India Hackathon team." />
       <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
         {impactMetrics.map((metric) => (
           <Counter
@@ -82,7 +82,7 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
 
   <section class="section pt-0" aria-labelledby="featured-events">
     <div class="container-shell">
-      <SectionHeader eyebrow="Events & hackathons" title="Moments that moved campus" description="From a 25th-anniversary festival to hands-on data science hackathons — here's a look at what the club organised." actionHref="/events" actionLabel="All events" />
+      <SectionHeader eyebrow="Events & hackathons" title="Moments that moved campus" description="Promethean 2K22 during BVRIT's Silver Jubilee, a NetClan-sponsored data science hackathon, the club inauguration and a Smart India Hackathon team." actionHref="/events" actionLabel="All events" />
       <div class="mt-8 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
         <article class="card-surface group relative flex min-h-[420px] flex-col overflow-hidden">
           <a href={`/events/${featured.id}`} class="flex h-full flex-col">
@@ -138,7 +138,7 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
     <div class="container-shell">
       <div class="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
         <div class="reveal">
-          <SectionHeader eyebrow="Leadership" title="Built by students, for students" description="Metarics was shaped by the people who showed up to build, teach and review together." />
+          <SectionHeader eyebrow="Leadership" title="Roles and responsibilities" description="Roles held by Nandan Varma at Metarics and the Smart India Hackathon." />
           <div class="mt-6 flex flex-wrap gap-3">
             <a href="/about" class="btn btn-outline btn-sm">About the club <ArrowRight className="size-3.5" aria-hidden="true" /></a>
             <a href="/timeline" class="btn btn-outline btn-sm">Full timeline <ArrowRight className="size-3.5" aria-hidden="true" /></a>
@@ -173,7 +173,7 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
 
   <section class="section pt-0" aria-labelledby="timeline-heading">
     <div class="container-shell">
-      <SectionHeader eyebrow="Timeline" title="2021 → 2024" description="A four-year chapter, from the first websites to a packed calendar of hackathons and campus events." actionHref="/timeline" actionLabel="Explore timeline" />
+      <SectionHeader eyebrow="Timeline" title="2021 → 2024" description="A four-year chapter — club websites, Promethean 2K22, the NetClan hackathon, the club inauguration and 150+ project reviews." actionHref="/timeline" actionLabel="Explore timeline" />
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {timelineByYear.map(({ year, entries }, index) => {
           const lead = entries[0];
@@ -213,8 +213,8 @@ const marqueeItems = ['Data Science', 'Hackathons', 'Web', 'Community', 'Events'
         <div class="absolute -bottom-28 -left-16 size-72 rounded-full bg-[radial-gradient(circle,var(--glow-b),transparent_70%)]" aria-hidden="true" />
         <div class="relative max-w-2xl">
           <p class="eyebrow">Metarics · 2021—2024</p>
-          <h2 class="mt-3 font-display text-[clamp(2rem,4.5vw,3.2rem)] font-bold tracking-[-0.035em]">A data science community built by students.</h2>
-          <p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">Explore the events we hosted, the timeline we built, or reach out to the club.</p>
+          <h2 class="mt-3 font-display text-[clamp(2rem,4.5vw,3.2rem)] font-bold tracking-[-0.035em]">A data science club at BVRIT Narsapur.</h2>
+          <p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">Explore the club's event record and four-year timeline, or connect with the club on GitHub and Instagram.</p>
           <div class="mt-7 flex flex-wrap gap-3">
             <a href="/events" class="btn btn-primary">Browse events <Sparkles className="size-4" aria-hidden="true" /></a>
             <a href="/about" class="btn btn-outline">Meet the club <Layers className="size-4" aria-hidden="true" /></a>

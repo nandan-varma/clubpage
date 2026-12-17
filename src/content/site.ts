@@ -42,7 +42,7 @@ export const impactMetrics = [
     prefix: '',
     suffix: '+',
     label: 'Projects reviewed',
-    detail: 'Reviewed more than 150 student projects across those hackathons.',
+    detail: 'Reviewed 150+ projects across those hackathons.',
   },
   {
     value: 6,
@@ -83,8 +83,3 @@ export const roles = [
   },
 ] as const;
 
-export const bvritFacts = [
-  { label: 'Established', value: '1997', source: 'https://bvrit.ac.in/about-bvrit' },
-  { label: 'Location', value: 'Narsapur, Medak district, Telangana', source: 'https://bvrit.ac.in/about-bvrit' },
-  { label: 'B.Tech CSE (Data Science)', value: 'Started 2020 · intake 60, now 120', source: 'https://bvrit.ac.in/cse-ds' },
-] as const;

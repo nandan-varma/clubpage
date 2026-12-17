@@ -14,10 +14,10 @@ At Metarics, we believe that information and resources should be accessible to a
 
 The site is organized around a few clear places to look:
 
-- **Events** — browse the events Metarics has hosted and joined, including hackathons and campus programmes.
+- **Events** — browse entries for Promethean 2K22, the NetClan hackathon, the club inauguration and the Smart India Hackathon team.
 - **Blog** — read updates and notes from the club, including how to use the site and how to stay connected.
 - **Timeline** — follow the club's journey year by year, from 2021 to 2024, alongside BVRIT's campus context.
-- **About** — learn what Metarics is about, the people behind it, and the work behind the scenes.
+- **About** — learn what Metarics is about, its story, its values and the roles behind it.
 
 ## Finding an event
 
