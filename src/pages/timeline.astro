@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Timeline from '@/components/Timeline';
+import type { TimelineEntry } from '@/components/Timeline';
+import { ArrowUpRight } from '@/components/icons';
+
+const timeline = (await getCollection('timeline')).sort((a, b) => a.data.year - b.data.year || a.data.order - b.data.order);
+const campus = (await getCollection('campus')).sort((a, b) => a.data.year - b.data.year || a.data.order - b.data.order);
+const campusByYear = Array.from(new Set(campus.map((item) => item.data.year))).sort((a, b) => a - b).map((year) => ({
+  year,
+  items: campus.filter((item) => item.data.year === year),
+}));
+const container = await AstroContainer.create();
+
+const entries: TimelineEntry[] = [];
+for (const entry of timeline) {
+  const { Content } = await render(entry);
+  const html = await container.renderToString(Content);
+  entries.push({
+    id: entry.id,
+    year: entry.data.year,
+    title: entry.data.title,
+    summary: entry.data.summary,
+    kind: entry.data.kind,
+    dateLabel: entry.data.dateLabel,
+    highlight: entry.data.highlight,
+    sources: entry.data.sources,
+    html,
+  });
+}
+---
+<BaseLayout title="Timeline" description="Four years of Metarics — the club timeline from 2021 to 2024, plus BVRIT campus context for 1997–2024." ogImage="/og/timeline.png" ogImageAlt="Metarics timeline 2021 to 2024">
+  <section class="pt-14 pb-10 sm:pt-20 sm:pb-14">
+    <div class="container-shell">
+      <p class="eyebrow">Timeline · 2021—2024</p>
+      <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[0.96] tracking-[-0.04em]">
+        Four years of<br /><span class="gradient-text">building Metarics.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        From the first website and hackathons to campus festivals and 150+ project reviews — follow the club's milestones year by year, then see what was happening on campus at BVRIT.
+      </p>
+    </div>
+  </section>
+  <section class="pb-16 sm:pb-20">
+    <div class="container-shell">
+      <p class="eyebrow mb-8">Club timeline</p>
+      <Timeline client:load entries={entries} />
+    </div>
+  </section>
+  <section class="border-t border-border/70 py-16 sm:py-24" aria-labelledby="campus-heading">
+    <div class="container-shell">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow">On campus · BVRIT context</p>
+        <h2 id="campus-heading" class="mt-3 font-display text-[clamp(1.9rem,4vw,3rem)] font-bold tracking-[-0.03em]">The wider campus timeline</h2>
+        <p class="mt-3 text-base leading-relaxed text-muted-foreground">
+          Official BVRIT announcements and milestones from 1997 to 2024. This is campus context — not a list of club achievements.
+        </p>
+      </div>
+      <div class="mt-8 flex flex-col gap-10">
+        {campusByYear.map(({ year, items }) => (
+          <div class="reveal grid gap-4 sm:grid-cols-[90px_minmax(0,1fr)]">
+            <div class="pt-1 font-display text-2xl font-bold tracking-tight text-primary/80">{year}</div>
+            <div class="grid gap-3">
+              {items.map((item) => (
+                <article class="card-surface p-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{item.data.dateLabel}</span>
+                    <a class="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline" href={item.data.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      Source: {item.data.sourceLabel} <ArrowUpRight className="size-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                  <h3 class="mt-2 font-display text-lg font-semibold tracking-tight">{item.data.title}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.data.summary}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

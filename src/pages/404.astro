@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {ArrowLeft, Compass} from
+  '@/components/icons';
+---
+<BaseLayout title="Page not found" description="The page you were looking for could not be found on the Metarics website." ogImage="/og/404.png" ogImageAlt="Page not found — Metarics">
+  <section class="flex min-h-[70svh] items-center py-16">
+    <div class="container-shell">
+      <div class="reveal card-surface relative overflow-hidden p-8 sm:p-14">
+        <div class="absolute -right-20 -top-24 size-72 rounded-full bg-[radial-gradient(circle,var(--glow-a),transparent_70%)]" aria-hidden="true" />
+        <p class="eyebrow">Error 404</p>
+        <p class="mt-4 font-display text-[clamp(4rem,12vw,8rem)] font-bold leading-none tracking-[-0.05em] text-primary/25">404</p>
+        <h1 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">This page drifted out of the dataset.</h1>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">The page you were looking for isn't here. Head back to the home page or explore the club's events and timeline.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/" class="btn btn-primary"><ArrowLeft className="size-4" aria-hidden="true" /> Back home</a>
+          <a href="/events" class="btn btn-outline"><Compass className="size-4" aria-hidden="true" /> Explore events</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

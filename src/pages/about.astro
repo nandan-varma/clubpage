@@ -1,0 +1,136 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import { site, impactMetrics, roles } from '@/content/site';
+import {ArrowRight, BookOpen, Check, Compass, HeartHandshake, Layers, Sparkles, Users} from
+  '@/components/icons';
+
+const values = [
+  { icon: Layers, title: 'Learn by building', description: 'We turn ideas into websites, apps and experiments — and learn the tools by shipping with them.' },
+  { icon: Users, title: 'Open to everyone', description: 'Metarics is open to all students, regardless of major or area of study.' },
+  { icon: HeartHandshake, title: 'Grow together', description: 'We create a supportive community where students can connect, ask questions and share what they know.' },
+];
+---
+<BaseLayout title="About" description="Metarics is the Data Science club of BVRIT Narsapur (CSE — Data Science department), active from 2021 to 2024. Meet the club, its mission and its leadership." ogImage="/og/about.png" ogImageAlt="About Metarics — Data Science Club, BVRIT Narsapur">
+  <section class="pt-14 pb-12 sm:pt-20 sm:pb-16">
+    <div class="container-shell">
+      <p class="eyebrow">About the club</p>
+      <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[0.96] tracking-[-0.04em]">
+        A club for curious minds<br /><span class="gradient-text">who learn by making.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Metarics is the {"Data Science"} club of <strong class="text-foreground">{site.college}</strong>, in the <strong class="text-foreground">{site.department}</strong> department. Active from {site.years}, the club brought students together to share knowledge, host events and build real things with data. <span class="text-foreground">“{site.tagline}”</span>
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/timeline" class="btn btn-primary">See the timeline <ArrowRight className="size-4" aria-hidden="true" /></a>
+        <a href="/events" class="btn btn-outline">Explore events</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container-shell grid gap-5 lg:grid-cols-3">
+      <div class="reveal card-surface p-6 lg:col-span-2">
+        <p class="eyebrow">Our story</p>
+        <h2 class="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">A platform for students to learn, share and build together</h2>
+        <div class="mt-4 grid gap-4 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2 sm:text-[15px]">
+          <p>
+            Metarics exists to give students a place to come together and share their knowledge and skills. We aim to create opportunities for students to enhance their academic and personal growth through events, workshops and other activities.
+          </p>
+          <p>
+            The club offers a diverse range of events — from hackathons and coding challenges to cultural fests and social events — so students can learn new skills, meet like-minded people and have fun together.
+          </p>
+          <p>
+            Our goal is to foster a community of passionate individuals eager to learn, grow and share their knowledge with others. We believe that by working together, we can create a positive impact on our college and beyond.
+          </p>
+          <p>
+            The club's GitHub organization was created on 29 December 2022, followed by its first website, metarics.github.io (a static PWA), and an Astro website with a blog launched in February 2023. From 2021 through to 2024, Metarics grew into a campus home for data science.
+          </p>
+        </div>
+      </div>
+      <div class="reveal card-surface flex flex-col justify-between p-6" style="--reveal-delay: 90ms">
+        <div class="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <Compass className="size-5" aria-hidden="true" />
+        </div>
+        <div class="mt-8">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">At a glance</p>
+          <dl class="mt-3 space-y-3 text-sm">
+            <div class="flex items-center justify-between gap-4 border-b border-border/70 pb-3"><dt class="text-muted-foreground">College</dt><dd class="font-medium text-foreground">{site.college}</dd></div>
+            <div class="flex items-center justify-between gap-4 border-b border-border/70 pb-3"><dt class="text-muted-foreground">Department</dt><dd class="font-medium text-foreground">{site.department}</dd></div>
+            <div class="flex items-center justify-between gap-4 border-b border-border/70 pb-3"><dt class="text-muted-foreground">Active</dt><dd class="font-medium text-foreground">{site.years}</dd></div>
+            <div class="flex items-center justify-between gap-4"><dt class="text-muted-foreground">Focus</dt><dd class="font-medium text-foreground">Data Science</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container-shell">
+      <SectionHeader eyebrow="What we value" title="The club's operating system" description="Three ideas that shaped how Metarics worked." />
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        {values.map((value, index) => {
+          const Icon = value.icon;
+          return (
+            <article class="reveal card-surface p-6" style={`--reveal-delay: ${index * 80}ms`}>
+              <span class="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" aria-hidden="true" /></span>
+              <h3 class="mt-4 font-display text-lg font-semibold tracking-tight">{value.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{value.description}</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container-shell">
+      <SectionHeader eyebrow="Leadership & roles" title="The people behind the work" description="Technical leadership across the club's website, events and hackathon evaluations." />
+      <div class="mt-8 grid gap-5 lg:grid-cols-2">
+        {roles.map((role, index) => (
+          <article class="reveal card-surface p-6 sm:p-7" style={`--reveal-delay: ${index * 90}ms`}>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-primary">{role.period}</p>
+                <h3 class="mt-2 font-display text-2xl font-bold tracking-tight">{role.role}</h3>
+                <p class="mt-1 text-sm text-muted-foreground">{role.org}</p>
+              </div>
+              <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted font-display text-sm font-bold text-primary">NV</span>
+            </div>
+            <ul class="mt-5 space-y-3">
+              {role.highlights.map((highlight) => (
+                <li class="flex items-start gap-2.5 text-sm leading-relaxed text-foreground/90">
+                  <span class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary"><Check className="size-3" aria-hidden="true" /></span>
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-6 border-t border-border/70 pt-4 text-sm font-medium">{role.name}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+        <BookOpen className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+        The club's public record is documented through its GitHub organization and Instagram.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container-shell">
+      <div class="reveal card-surface grid gap-6 p-6 sm:grid-cols-3 sm:p-8">
+        {impactMetrics.slice(0, 3).map((metric) => (
+          <div>
+            <p class="font-display text-4xl font-bold tracking-tight">{metric.prefix}{metric.value}{metric.suffix}</p>
+            <p class="mt-2 text-sm font-semibold">{metric.label}</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted-foreground">{metric.detail}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/events" class="btn btn-primary">See what we hosted <Sparkles className="size-4" aria-hidden="true" /></a>
+        <a href="/timeline" class="btn btn-outline">Explore the timeline</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

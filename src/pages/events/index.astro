@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import EventsExplorer from '@/components/EventsExplorer';
+import type { EventItem } from '@/components/EventsExplorer';
+
+const events = (await getCollection('events')).sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order);
+const items: EventItem[] = events.map((event) => ({
+  id: event.id,
+  title: event.data.title,
+  summary: event.data.summary,
+  year: event.data.year,
+  type: event.data.type,
+  dateLabel: event.data.dateLabel,
+  role: event.data.role,
+  coverImage: event.data.coverImage,
+  coverAlt: event.data.coverAlt,
+  tags: event.data.tags,
+  stats: event.data.stats,
+  featured: event.data.featured,
+}));
+---
+<BaseLayout title="Events & Hackathons" description="Events and hackathons from Metarics: Promethean, the NetClan Data Science Hackathon, the club inauguration and Smart India Hackathon." ogImage="/og/events.png" ogImageAlt="Metarics events and hackathons">
+  <section class="pt-14 pb-8 sm:pt-20 sm:pb-10">
+    <div class="container-shell">
+      <p class="eyebrow">Events & hackathons</p>
+      <h1 class="mt-4 max-w-4xl font-display text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[0.96] tracking-[-0.04em]">
+        Where the club<br /><span class="gradient-text">came together.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Two-day hackathons, a 25th-anniversary festival of ten events, and a national hackathon team — explore everything Metarics hosted and took part in.
+      </p>
+    </div>
+  </section>
+  <section class="pb-24 sm:pb-32">
+    <div class="container-shell">
+      <EventsExplorer client:load events={items} />
+      <div class="mt-14">
+        <SectionHeader eyebrow="Keep exploring" title="The story behind the events" description="See how the events fit into the club's four-year timeline." actionHref="/timeline" actionLabel="View timeline" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
