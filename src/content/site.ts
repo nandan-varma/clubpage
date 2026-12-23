@@ -3,7 +3,7 @@ export const site = {
   title: 'Metarics — Data Science Club, BVRIT Narsapur',
   tagline: 'Club where data science enthusiasts chill.',
   description:
-    'Metarics is the Data Science club of BVRIT Narsapur (CSE — Data Science department), active from 2021 to 2024. Events, hackathons, writing and the club story.',
+    'Metarics is the Data Science club of BVRIT Narsapur (CSE — Data Science), active 2021–2024. Events, hackathons, writing and the club story.',
   url: 'https://metarics.nandanvarma.com',
   college: 'BVRIT Narsapur',
   department: 'CSE — Data Science',
